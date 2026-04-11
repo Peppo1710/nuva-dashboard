@@ -1,754 +1,225 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>MediAssist — Survey Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
 <style>
-  :root {
-    --bg: #0d0f14;
-    --panel: #141720;
-    --panel2: #1a1e2a;
-    --border: rgba(255,255,255,0.07);
-    --accent: #00c6a7;
-    --accent2: #6c8ef5;
-    --accent3: #f5a623;
-    --accent4: #f56c6c;
-    --text: #e8eaf0;
-    --muted: #7a8099;
-    --radius: 16px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    min-height: 100vh;
-    padding: 0;
-  }
+:root {
+  --bg:#0d0f14;
+  --panel:#141720;
+  --border:rgba(255,255,255,0.07);
+  --accent:#00c6a7;
+  --accent2:#6c8ef5;
+  --accent3:#f5a623;
+  --accent4:#f56c6c;
+  --text:#e8eaf0;
+  --muted:#7a8099;
+  --radius:14px;
+}
 
-  /* HEADER */
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 36px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo { display: flex; align-items: center; gap: 12px; }
-  .logo-icon {
-    width: 38px; height: 38px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-  }
-  .logo-text { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
-  .logo-text span { color: var(--accent); }
-  .header-meta { font-size: 13px; color: var(--muted); text-align: right; }
-  .header-meta strong { color: var(--text); }
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  margin:0;
+}
 
-  /* LAYOUT */
-  .main { padding: 28px 36px; display: flex; flex-direction: column; gap: 24px; }
+.main{
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
 
-  /* KPI ROW */
-  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .kpi {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 22px 24px;
-    position: relative; overflow: hidden;
-  }
-  .kpi::after {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: var(--kpi-color, var(--accent));
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
-  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 10px; }
-  .kpi-value { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; color: var(--kpi-color, var(--accent)); line-height: 1; }
-  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .kpi-icon { position: absolute; right: 20px; top: 20px; font-size: 28px; opacity: 0.12; }
+.section-title{
+  font-size:11px;
+  text-transform:uppercase;
+  color:var(--muted);
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
 
-  /* SECTION TITLE */
-  .section-title {
-    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 2px; color: var(--muted);
-    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
-  }
-  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+}
 
-  /* GRID LAYOUTS */
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  .row-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-  .row-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+.panel-title{
+  font-family:'Syne';
+  font-size:14px;
+  margin-bottom:16px;
+}
 
-  /* PANEL */
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
-  .panel-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
-  .panel-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.kpi-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
 
-  /* BAR CHART */
-  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
-  .bar-row { display: flex; align-items: center; gap: 12px; }
-  .bar-label { font-size: 12px; color: var(--muted); min-width: 160px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
-  .bar-fill {
-    height: 100%; border-radius: 99px; background: var(--bar-color, var(--accent));
-    transition: width 1.2s cubic-bezier(.23,1,.32,1);
-    animation: growBar 1.2s cubic-bezier(.23,1,.32,1) forwards; width: 0;
-  }
-  @keyframes growBar { from { width: 0; } to { width: var(--bar-w); } }
-  .bar-val { font-size: 12px; font-weight: 500; color: var(--text); min-width: 36px; }
+.kpi{
+  background:var(--panel);
+  padding:20px;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+}
 
-  /* DONUT CHART */
-  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .donut-svg { overflow: visible; }
-  .donut-legend { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-  .legend-item { display: flex; align-items: center; gap: 10px; font-size: 12px; }
-  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .legend-pct { margin-left: auto; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 13px; }
+.kpi-value{
+  font-size:34px;
+  font-family:'Syne';
+  font-weight:800;
+}
 
-  /* HORIZONTAL PROGRESS */
-  .hbar-list { display: flex; flex-direction: column; gap: 14px; }
-  .hbar-item {}
-  .hbar-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
-  .hbar-name { font-size: 12px; color: var(--muted); }
-  .hbar-pct { font-size: 12px; font-weight: 600; color: var(--text); }
-  .hbar-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
-  .hbar-fill {
-    height: 100%; border-radius: 99px; background: var(--hbar-color, var(--accent));
-    animation: growBar 1.4s cubic-bezier(.23,1,.32,1) forwards; width: 0;
-  }
+.row-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
 
-  /* BUBBLE / STAT GRID */
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .stat-box {
-    background: var(--panel2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; text-align: center;
-  }
-  .stat-box-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--stat-color, var(--accent)); }
-  .stat-box-label { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.row-3{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:16px;
+}
 
-  /* AGE BAR CHART */
-  .age-bars { display: flex; align-items: flex-end; gap: 6px; height: 100px; }
-  .age-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
-  .age-bar-fill {
-    width: 100%; border-radius: 4px 4px 0 0;
-    background: linear-gradient(180deg, var(--accent2), rgba(108,142,245,0.4));
-    animation: growUp 1.2s cubic-bezier(.23,1,.32,1) forwards;
-    transform-origin: bottom; height: var(--ht);
-  }
-  @keyframes growUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  .age-label { font-size: 9px; color: var(--muted); }
-  .age-num { font-size: 9px; color: var(--text); font-weight: 600; }
+/* BAR CHART */
+.bar-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
 
-  /* INSIGHT CARDS */
-  .insight-row { display: flex; flex-direction: column; gap: 10px; }
-  .insight-card {
-    background: var(--panel2); border-left: 3px solid var(--ins-color, var(--accent));
-    border-radius: 0 10px 10px 0; padding: 12px 16px;
-    font-size: 12px; color: var(--muted); line-height: 1.6;
-  }
-  .insight-card strong { color: var(--text); }
+.bar-label{
+  min-width:140px;
+  font-size:12px;
+  color:var(--muted);
+}
 
-  /* PIE CHART (SVG) */
-  .pie-wrap { display: flex; align-items: center; gap: 20px; }
-  .pie-legend { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.bar-track{
+  flex:1;
+  height:10px;
+  background:rgba(255,255,255,0.05);
+  border-radius:10px;
+}
 
-  /* FOOTER */
-  footer { text-align: center; padding: 20px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); }
+.bar-fill{
+  height:100%;
+  border-radius:10px;
+}
 
-  /* ---- PHARMA MARKETING SECTION specific styles ---- */
-  .pharma-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(108,142,245,0.12); border: 1px solid rgba(108,142,245,0.25);
-    border-radius: 99px; padding: 4px 12px; font-size: 11px; color: var(--accent2);
-    font-weight: 600; letter-spacing: 0.5px; margin-bottom: 14px;
-  }
-  .edu-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .edu-table th { color: var(--muted); font-weight: 600; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
-  .edu-table td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); }
-  .edu-table tr:last-child td { border-bottom: none; }
-  .edu-table .pct-cell { color: var(--accent2); font-weight: 700; font-family: 'Syne', sans-serif; }
-  .pmkt-pie-legend { display: flex; flex-direction: column; gap: 9px; }
-  .pmkt-legend-row { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; line-height: 1.4; }
-  .pmkt-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
-  .pmkt-legend-pct { margin-left: auto; font-family: 'Syne',sans-serif; font-weight: 700; font-size: 12px; white-space: nowrap; padding-left: 8px; }
+.bar-val{
+  font-size:12px;
+  min-width:30px;
+}
 </style>
-</head>
-<body>
 
+</head>
+
+<body>
 <div class="main">
 
-  <!-- KPI ROW -->
-  <div>
-    <div class="section-title">Overview</div>
-    <div class="kpi-row">
-      <div class="kpi" style="--kpi-color: var(--accent);">
-        <div class="kpi-icon">👥</div>
-        <div class="kpi-label">Total Respondents</div>
-        <div class="kpi-value">328</div>
-        <div class="kpi-sub">Survey entries collected</div>
-      </div>
-      <div class="kpi" style="--kpi-color: var(--accent2);">
-        <div class="kpi-icon">✅</div>
-        <div class="kpi-label">App Comfortable</div>
-        <div class="kpi-value">71%</div>
-        <div class="kpi-sub">~233 of 328 respondents</div>
-      </div>
-      <div class="kpi" style="--kpi-color: var(--accent3);">
-        <div class="kpi-icon">📱</div>
-        <div class="kpi-label">WhatsApp Literate</div>
-        <div class="kpi-value">94%</div>
-        <div class="kpi-sub">~308 know how to use it</div>
-      </div>
-      <div class="kpi" style="--kpi-color: var(--accent4);">
-        <div class="kpi-icon">🩺</div>
-        <div class="kpi-label">Trust Doctor's Rec.</div>
-        <div class="kpi-value">71%</div>
-        <div class="kpi-sub">Would trust app more</div>
-      </div>
-    </div>
-  </div>
+<!-- KPI -->
 
-  <!-- ROW 1: Demographics -->
-  <div>
-    <div class="section-title">Demographics</div>
-    <div class="row-3">
+<div>
+<div class="section-title">Overview</div>
+<div class="kpi-row">
 
-      <!-- Gender Donut -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot"></span> Gender Split</div>
-        <div class="donut-wrap">
-          <svg class="donut-svg" width="140" height="140" viewBox="0 0 140 140">
-            <circle cx="70" cy="70" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="22"/>
-            <circle cx="70" cy="70" r="50" fill="none" stroke="#6c8ef5" stroke-width="22"
-              stroke-dasharray="314.16" stroke-dashoffset="314.16"
-              transform="rotate(-90 70 70)"
-              style="animation: dash1 1.4s ease forwards;">
-            </circle>
-            <circle cx="70" cy="70" r="50" fill="none" stroke="#00c6a7" stroke-width="22"
-              stroke-dasharray="182.0 314.16" stroke-dashoffset="314.16"
-              transform="rotate(-90 70 70)"
-              style="animation: dash2 1.4s 0.1s ease forwards;">
-            </circle>
-            <circle cx="70" cy="70" r="50" fill="none" stroke="#f5a623" stroke-width="22"
-              stroke-dasharray="2.06 314.16" stroke-dashoffset="314.16"
-              transform="rotate(103.4 70 70)"
-              style="animation: dash3 1.4s 0.2s ease forwards;">
-            </circle>
-            <text x="70" y="65" text-anchor="middle" font-family="Syne,sans-serif" font-size="22" font-weight="800" fill="#e8eaf0">328</text>
-            <text x="70" y="80" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#7a8099">total</text>
-          </svg>
-          <style>
-            @keyframes dash1 { to { stroke-dasharray: 182.0 314.16; stroke-dashoffset: 0; } }
-            @keyframes dash2 { to { stroke-dasharray: 130.5 314.16; stroke-dashoffset: -182.0; } }
-            @keyframes dash3 { to { stroke-dasharray: 2.06 314.16; stroke-dashoffset: -312.5; } }
-          </style>
-          <div class="donut-legend">
-            <div class="legend-item"><div class="legend-dot" style="background:#00c6a7"></div><span>Female</span><span class="legend-pct" style="color:#00c6a7">62.8%</span></div>
-            <div class="legend-item"><div class="legend-dot" style="background:#6c8ef5"></div><span>Male</span><span class="legend-pct" style="color:#6c8ef5">37.2%</span></div>
-            <div class="legend-item"><div class="legend-dot" style="background:#f5a623"></div><span>Prefer not to say</span><span class="legend-pct" style="color:#f5a623">0.6%</span></div>
-          </div>
-        </div>
-      </div>
+<div class="kpi">
+<div>Total Respondents</div>
+<div class="kpi-value">328</div>
+</div>
 
-      <!-- Age Distribution -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:var(--accent2)"></span> Age Distribution</div>
-        <div class="age-bars" style="margin-top:10px;">
-          <div class="age-col"><div class="age-num">5</div><div class="age-bar-fill" style="--ht:5px;"></div><div class="age-label">18</div></div>
-          <div class="age-col"><div class="age-num">7</div><div class="age-bar-fill" style="--ht:7px;"></div><div class="age-label">19</div></div>
-          <div class="age-col"><div class="age-num">11</div><div class="age-bar-fill" style="--ht:11px;"></div><div class="age-label">20</div></div>
-          <div class="age-col"><div class="age-num">79</div><div class="age-bar-fill" style="--ht:79px;"></div><div class="age-label">21</div></div>
-          <div class="age-col"><div class="age-num">107</div><div class="age-bar-fill" style="--ht:100px;"></div><div class="age-label">22</div></div>
-          <div class="age-col"><div class="age-num">79</div><div class="age-bar-fill" style="--ht:79px;"></div><div class="age-label">23</div></div>
-          <div class="age-col"><div class="age-num">9</div><div class="age-bar-fill" style="--ht:9px;"></div><div class="age-label">24</div></div>
-          <div class="age-col"><div class="age-num">13</div><div class="age-bar-fill" style="--ht:13px;"></div><div class="age-label">25</div></div>
-          <div class="age-col"><div class="age-num">5</div><div class="age-bar-fill" style="--ht:5px;"></div><div class="age-label">26</div></div>
-          <div class="age-col"><div class="age-num">13</div><div class="age-bar-fill" style="--ht:13px; background:linear-gradient(180deg,#f5a623,rgba(245,166,35,0.4))"></div><div class="age-label">40+</div></div>
-        </div>
-        <div style="margin-top:14px; font-size:11px; color:var(--muted);">Avg. age: <strong style="color:var(--text)">22.3 yrs</strong> &nbsp;·&nbsp; Majority 21–23 (80.6%)</div>
-      </div>
+<div class="kpi">
+<div>App Comfortable</div>
+<div class="kpi-value">71%</div>
+</div>
 
-      <!-- Language -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:var(--accent3)"></span> Preferred Language</div>
-        <div class="bar-chart" style="margin-top:6px;">
-          <div class="bar-row">
-            <div class="bar-label">English</div>
-            <div class="bar-track"><div class="bar-fill" style="--bar-w:59.2%; --bar-color: var(--accent);"></div></div>
-            <div class="bar-val">194</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">Hindi</div>
-            <div class="bar-track"><div class="bar-fill" style="--bar-w:30.9%; --bar-color: var(--accent3);"></div></div>
-            <div class="bar-val">101</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">Other</div>
-            <div class="bar-track"><div class="bar-fill" style="--bar-w:9.9%; --bar-color: var(--accent2);"></div></div>
-            <div class="bar-val">33</div>
-          </div>
-        </div>
-        <div class="insight-row" style="margin-top:18px;">
-          <div class="insight-card" style="--ins-color:var(--accent3)">
-            <strong>Bilingual support critical.</strong> 31% prefer Hindi — app must support both languages fluently.
-          </div>
-        </div>
-      </div>
+<div class="kpi">
+<div>WhatsApp Literate</div>
+<div class="kpi-value">94%</div>
+</div>
 
-    </div>
-  </div>
-
-  <!-- ================================================================ -->
-  <!-- PHARMA MARKETING DEMOGRAPHICS SECTION (from SSDJ College images) -->
-  <!-- ================================================================ -->
-  <div>
-    <div class="section-title">Pharmaceutical Marketing — Respondent Demographics</div>
-    <div style="margin-bottom:10px;">
-      <span class="pharma-badge">💊 SSDJ College of Pharmacy, Chandwad &nbsp;·&nbsp; n = 300</span>
-    </div>
-
-    <div class="row-3">
-
-      <!-- Gender (Pharma survey) -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:#e05cff"></span> Gender — Pharma Survey</div>
-        <div class="donut-wrap">
-          <svg width="140" height="140" viewBox="0 0 140 140">
-            <circle cx="70" cy="70" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="22"/>
-            <!-- Female 62.8% = 197.3 of 314.16 -->
-            <circle cx="70" cy="70" r="50" fill="none" stroke="#e05cff" stroke-width="22"
-              stroke-dasharray="0 314.16" transform="rotate(-90 70 70)"
-              style="animation: pharmF 1.4s ease forwards;">
-            </circle>
-            <!-- Male 37.2% -->
-            <circle cx="70" cy="70" r="50" fill="none" stroke="#6c8ef5" stroke-width="22"
-              stroke-dasharray="0 314.16" transform="rotate(-90 70 70)"
-              style="animation: pharmM 1.4s 0.15s ease forwards;">
-            </circle>
-            <style>
-              @keyframes pharmF { to { stroke-dasharray: 197.3 314.16; stroke-dashoffset: 0; } }
-              @keyframes pharmM { to { stroke-dasharray: 116.8 314.16; stroke-dashoffset: -197.3; } }
-            </style>
-            <text x="70" y="65" text-anchor="middle" font-family="Syne,sans-serif" font-size="20" font-weight="800" fill="#e8eaf0">300</text>
-            <text x="70" y="80" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#7a8099">students</text>
-          </svg>
-          <div class="donut-legend">
-            <div class="legend-item"><div class="legend-dot" style="background:#e05cff"></div><span>Females</span><span class="legend-pct" style="color:#e05cff">62.8%</span></div>
-            <div class="legend-item"><div class="legend-dot" style="background:#6c8ef5"></div><span>Males</span><span class="legend-pct" style="color:#6c8ef5">37.2%</span></div>
-          </div>
-          <div style="font-size:11px;color:var(--muted);text-align:center;">188 Females &nbsp;·&nbsp; 112 Males</div>
-        </div>
-      </div>
-
-      <!-- Age Group (Pharma survey) -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:var(--accent2)"></span> Age Group — Pharma Survey</div>
-        <table class="edu-table">
-          <thead>
-            <tr><th>Age Group</th><th>% Respondents</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>21–23 <span style="color:var(--muted);font-size:10px;">(pre-final &amp; final yr)</span></td>
-              <td class="pct-cell">80.63%</td>
-            </tr>
-            <tr>
-              <td>23–26 <span style="color:var(--muted);font-size:10px;">(M.Pharm / MBA)</span></td>
-              <td class="pct-cell">19.33%</td>
-            </tr>
-          </tbody>
-        </table>
-        <div style="margin-top:16px;">
-          <div class="hbar-list">
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Age 21–23</span><span class="hbar-pct" style="color:var(--accent2)">80.63%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:var(--accent2);width:80.63%;animation:none;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Age 23–26</span><span class="hbar-pct" style="color:var(--accent3)">19.33%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:var(--accent3);width:19.33%;animation:none;"></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="insight-row" style="margin-top:14px;">
-          <div class="insight-card" style="--ins-color:var(--accent2);">
-            Majority from <strong>Final year &amp; Pre-final year</strong> of B. Pharmacy (age 21–23).
-          </div>
-        </div>
-      </div>
-
-      <!-- Educational Qualification (Pharma survey) -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:var(--accent)"></span> Educational Qualification</div>
-        <table class="edu-table">
-          <thead>
-            <tr><th>Qualification</th><th>% Respondents</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Pre-final year</td>
-              <td class="pct-cell">36.33%</td>
-            </tr>
-            <tr>
-              <td>Final year</td>
-              <td class="pct-cell">39%</td>
-            </tr>
-            <tr>
-              <td>Post-Graduation<br/><span style="color:var(--muted);font-size:10px;">M. Pharmacy / MBA</span></td>
-              <td class="pct-cell">13%</td>
-            </tr>
-          </tbody>
-        </table>
-        <div style="margin-top:16px;">
-          <div class="hbar-list">
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Pre-final year</span><span class="hbar-pct" style="color:var(--accent3)">36.33%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:var(--accent3);width:36.33%;animation:none;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Final year</span><span class="hbar-pct" style="color:var(--accent)">39%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:var(--accent);width:39%;animation:none;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Post-Graduation</span><span class="hbar-pct" style="color:var(--accent2)">13%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:var(--accent2);width:13%;animation:none;"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PHARMA ROW 2: Knowledge-based survey results -->
-    <div style="margin-top:16px;">
-      <div class="row-3">
-
-        <!-- Pharma Marketing Definition knowledge -->
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:#f5a623"></span> Defining Pharmaceutical Marketing</div>
-          <!-- Pie chart: correctly knows 82.4%, others 7%, no idea 7.6%, purpose 3% -->
-          <div style="display:flex;align-items:center;gap:18px;">
-            <svg width="110" height="110" viewBox="0 0 110 110" style="flex-shrink:0;">
-              <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="20"/>
-              <!-- Correctly knows: 82.4% = 258.8 of 314.16 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#00c6a7" stroke-width="20"
-                stroke-dasharray="258.8 288.9" stroke-dashoffset="72.2"
-                transform="rotate(-90 55 55)"/>
-              <!-- It's the business of advertising: 7% = 22.0 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#f5a623" stroke-width="20"
-                stroke-dasharray="22.0 288.9" stroke-dashoffset="-186.6"
-                transform="rotate(-90 55 55)"/>
-              <!-- Buying/selling: 7.6% = 23.9 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#6c8ef5" stroke-width="20"
-                stroke-dasharray="23.9 288.9" stroke-dashoffset="-208.6"
-                transform="rotate(-90 55 55)"/>
-              <!-- No idea: ~3% = 9.4 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#f56c6c" stroke-width="20"
-                stroke-dasharray="9.4 288.9" stroke-dashoffset="-232.5"
-                transform="rotate(-90 55 55)"/>
-              <text x="55" y="50" text-anchor="middle" font-family="Syne" font-size="14" font-weight="800" fill="#e8eaf0">82.4%</text>
-              <text x="55" y="64" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#7a8099">correct</text>
-            </svg>
-            <div class="pmkt-pie-legend">
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#00c6a7"></div><span style="color:var(--muted);">Correctly knows definition</span><span class="pmkt-legend-pct" style="color:#00c6a7">82.4%</span></div>
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#f5a623"></div><span style="color:var(--muted);">It's about advertising/promoting</span><span class="pmkt-legend-pct" style="color:#f5a623">7%</span></div>
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#6c8ef5"></div><span style="color:var(--muted);">Buying &amp; selling drugs</span><span class="pmkt-legend-pct" style="color:#6c8ef5">7.6%</span></div>
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#f56c6c"></div><span style="color:var(--muted);">No idea</span><span class="pmkt-legend-pct" style="color:#f56c6c">3%</span></div>
-            </div>
-          </div>
-          <div class="insight-row" style="margin-top:14px;">
-            <div class="insight-card" style="--ins-color:#00c6a7;">
-              <strong>248 of 300</strong> students correctly knew the definition of pharmaceutical marketing.
-            </div>
-          </div>
-        </div>
-
-        <!-- Purpose of Pharma Marketing -->
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:var(--accent2)"></span> Purpose of Pharmaceutical Marketing</div>
-          <table class="edu-table">
-            <thead>
-              <tr><th>Purpose</th><th>Responses</th><th>%</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Correctly knows</td><td>248</td><td class="pct-cell">82.4%</td></tr>
-              <tr><td>Definition of Pharma Mktg</td><td>226</td><td class="pct-cell">75.3%</td></tr>
-              <tr><td>Purpose of PM</td><td>160</td><td class="pct-cell">53.5%</td></tr>
-              <tr><td>Others</td><td>52</td><td class="pct-cell">17.6%</td></tr>
-              <tr><td>What is PMT?</td><td>74</td><td class="pct-cell">24.6%</td></tr>
-              <tr><td>What is PMT? (alt)</td><td>140</td><td class="pct-cell">46.5%</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Market Research Importance (PMT) -->
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:#e05cff"></span> Knowledge of PMT Teams</div>
-          <!-- Pie: Product Marketing Team 55.5%, Pharmaceutical Market Team 17%, Product Maintenance Team unknown, Product Management Team -->
-          <div style="display:flex;align-items:center;gap:18px;">
-            <svg width="110" height="110" viewBox="0 0 110 110" style="flex-shrink:0;">
-              <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="20"/>
-              <!-- 55.5% = 174.4 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#00c6a7" stroke-width="20"
-                stroke-dasharray="160.2 288.9" stroke-dashoffset="72.2"
-                transform="rotate(-90 55 55)"/>
-              <!-- 17% = 53.4 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#f5a623" stroke-width="20"
-                stroke-dasharray="49.1 288.9" stroke-dashoffset="-88.0"
-                transform="rotate(-90 55 55)"/>
-              <!-- 14.7% = 46.2 -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#6c8ef5" stroke-width="20"
-                stroke-dasharray="42.4 288.9" stroke-dashoffset="-137.1"
-                transform="rotate(-90 55 55)"/>
-              <!-- rest -->
-              <circle cx="55" cy="55" r="46" fill="none" stroke="#e05cff" stroke-width="20"
-                stroke-dasharray="37.2 288.9" stroke-dashoffset="-179.5"
-                transform="rotate(-90 55 55)"/>
-              <text x="55" y="50" text-anchor="middle" font-family="Syne" font-size="14" font-weight="800" fill="#e8eaf0">55.5%</text>
-              <text x="55" y="64" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#7a8099">top pick</text>
-            </svg>
-            <div class="pmkt-pie-legend">
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#00c6a7"></div><span style="color:var(--muted);">Product Marketing Team</span><span class="pmkt-legend-pct" style="color:#00c6a7">55.5%</span></div>
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#f5a623"></div><span style="color:var(--muted);">Pharmaceutical Market Team</span><span class="pmkt-legend-pct" style="color:#f5a623">17%</span></div>
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#6c8ef5"></div><span style="color:var(--muted);">Product Maintenance Team</span><span class="pmkt-legend-pct" style="color:#6c8ef5">14.7%</span></div>
-              <div class="pmkt-legend-row"><div class="pmkt-legend-dot" style="background:#e05cff"></div><span style="color:var(--muted);">Product Management Team</span><span class="pmkt-legend-pct" style="color:#e05cff">12.8%</span></div>
-            </div>
-          </div>
-          <div class="insight-row" style="margin-top:14px;">
-            <div class="insight-card" style="--ins-color:#e05cff;">
-              <strong>60%</strong> of students believed market research is of <strong>very much importance</strong> in pharmaceutical marketing.
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-  <!-- END PHARMA MARKETING SECTION -->
-
-  <!-- ROW 2: Health Context -->
-  <div>
-    <div class="section-title">Health Context</div>
-    <div class="row-2">
-
-      <!-- Health Problems -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:var(--accent4)"></span> Top Reported Health Problems</div>
-        <div class="bar-chart">
-          <div class="bar-row"><div class="bar-label">Fever</div><div class="bar-track"><div class="bar-fill" style="--bar-w:100%; --bar-color:#f56c6c;"></div></div><div class="bar-val">67</div></div>
-          <div class="bar-row"><div class="bar-label">None / No problem</div><div class="bar-track"><div class="bar-fill" style="--bar-w:41.9%; --bar-color:#f5a623;"></div></div><div class="bar-val">28</div></div>
-          <div class="bar-row"><div class="bar-label">Fever + Cold</div><div class="bar-track"><div class="bar-fill" style="--bar-w:19.4%; --bar-color:#f56c6c;"></div></div><div class="bar-val">13</div></div>
-          <div class="bar-row"><div class="bar-label">Back Pain</div><div class="bar-track"><div class="bar-fill" style="--bar-w:19.4%; --bar-color:#6c8ef5;"></div></div><div class="bar-val">13</div></div>
-          <div class="bar-row"><div class="bar-label">Hopelessness / Anxiety</div><div class="bar-track"><div class="bar-fill" style="--bar-w:16.1%; --bar-color:#9c6cf5;"></div></div><div class="bar-val">11</div></div>
-          <div class="bar-row"><div class="bar-label">Blood Pressure</div><div class="bar-track"><div class="bar-fill" style="--bar-w:12.9%; --bar-color:#00c6a7;"></div></div><div class="bar-val">9</div></div>
-          <div class="bar-row"><div class="bar-label">Cold</div><div class="bar-track"><div class="bar-fill" style="--bar-w:16.1%; --bar-color:#f56c6c;"></div></div><div class="bar-val">11</div></div>
-        </div>
-      </div>
-
-      <!-- Problem Duration + Medicine Adherence -->
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:var(--accent2)"></span> Problem Duration</div>
-          <div class="stat-grid">
-            <div class="stat-box" style="--stat-color:#00c6a7; border-color:rgba(0,198,167,0.2);">
-              <div class="stat-box-num">85%</div>
-              <div class="stat-box-label">Short-term<br/>conditions</div>
-            </div>
-            <div class="stat-box" style="--stat-color:#f5a623; border-color:rgba(245,166,35,0.2);">
-              <div class="stat-box-num">15%</div>
-              <div class="stat-box-label">Chronic / long-term<br/>conditions</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:var(--accent3)"></span> Medicine Adherence</div>
-          <div class="hbar-list">
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Sometimes forgets (weekly)</span><span class="hbar-pct">62%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#f5a623; --bar-w:62%;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Never forgets</span><span class="hbar-pct">24%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#00c6a7; --bar-w:24%;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name">Forgets often (many times)</span><span class="hbar-pct">14%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#f56c6c; --bar-w:14%;"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ROW 3: App Readiness -->
-  <div>
-    <div class="section-title">App Readiness & Behaviour</div>
-    <div class="row-3">
-
-      <!-- Why miss medicine -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:#f56c6c"></span> Why They Miss Medicine</div>
-        <div class="bar-chart">
-          <div class="bar-row"><div class="bar-label" style="min-width:130px;">Just forgot</div><div class="bar-track"><div class="bar-fill" style="--bar-w:100%; --bar-color:#f56c6c;"></div></div><div class="bar-val">154</div></div>
-          <div class="bar-row"><div class="bar-label" style="min-width:130px;">Felt better, stopped</div><div class="bar-track"><div class="bar-fill" style="--bar-w:88.9%; --bar-color:#f5a623;"></div></div><div class="bar-val">137</div></div>
-          <div class="bar-row"><div class="bar-label" style="min-width:130px;">Side effect worry</div><div class="bar-track"><div class="bar-fill" style="--bar-w:18.1%; --bar-color:#9c6cf5;"></div></div><div class="bar-val">28</div></div>
-          <div class="bar-row"><div class="bar-label" style="min-width:130px;">Confused when to take</div><div class="bar-track"><div class="bar-fill" style="--bar-w:4.2%; --bar-color:#6c8ef5;"></div></div><div class="bar-val">7</div></div>
-        </div>
-      </div>
-
-      <!-- Reminder response -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:#00c6a7"></span> Would Act on Push Notification?</div>
-        <div class="donut-wrap">
-          <svg width="130" height="130" viewBox="0 0 130 130">
-            <circle cx="65" cy="65" r="48" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="20"/>
-            <circle cx="65" cy="65" r="48" fill="none" stroke="#00c6a7" stroke-width="20"
-              stroke-dasharray="146.9 301.6" stroke-dashoffset="75.4"
-              transform="rotate(-90 65 65)"
-              style="animation: remA 1.4s ease forwards; stroke-dasharray:0 301.6;"/>
-            <circle cx="65" cy="65" r="48" fill="none" stroke="#f5a623" stroke-width="20"
-              stroke-dasharray="123.0 301.6" stroke-dashoffset="-71.5"
-              transform="rotate(-90 65 65)"
-              style="animation: remB 1.4s 0.1s ease forwards; stroke-dasharray:0 301.6;"/>
-            <circle cx="65" cy="65" r="48" fill="none" stroke="#f56c6c" stroke-width="20"
-              stroke-dasharray="31.7 301.6" stroke-dashoffset="-194.5"
-              transform="rotate(-90 65 65)"
-              style="animation: remC 1.4s 0.2s ease forwards; stroke-dasharray:0 301.6;"/>
-            <style>
-              @keyframes remA { to { stroke-dasharray: 146.9 301.6; } }
-              @keyframes remB { to { stroke-dasharray: 123.0 301.6; } }
-              @keyframes remC { to { stroke-dasharray: 31.7 301.6; } }
-            </style>
-            <text x="65" y="60" text-anchor="middle" font-family="Syne" font-size="20" font-weight="800" fill="#e8eaf0">89%</text>
-            <text x="65" y="76" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#7a8099">yes or maybe</text>
-          </svg>
-          <div class="donut-legend">
-            <div class="legend-item"><div class="legend-dot" style="background:#00c6a7"></div>Yes, immediately<span class="legend-pct" style="color:#00c6a7">49%</span></div>
-            <div class="legend-item"><div class="legend-dot" style="background:#f5a623"></div>Maybe<span class="legend-pct" style="color:#f5a623">41%</span></div>
-            <div class="legend-item"><div class="legend-dot" style="background:#f56c6c"></div>Will ignore<span class="legend-pct" style="color:#f56c6c">10%</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- What help needed -->
-      <div class="panel">
-        <div class="panel-title"><span class="dot" style="background:#6c8ef5"></span> What Help They Need Most</div>
-        <div class="hbar-list">
-          <div class="hbar-item">
-            <div class="hbar-header"><span class="hbar-name">Medicine reminders</span><span class="hbar-pct" style="color:#00c6a7">43%</span></div>
-            <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#00c6a7;width:43%;animation:none;"></div></div>
-          </div>
-          <div class="hbar-item">
-            <div class="hbar-header"><span class="hbar-name">Food & exercise tips</span><span class="hbar-pct" style="color:#6c8ef5">29%</span></div>
-            <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#6c8ef5;width:29%;animation:none;"></div></div>
-          </div>
-          <div class="hbar-item">
-            <div class="hbar-header"><span class="hbar-name">Advice when sick</span><span class="hbar-pct" style="color:#f5a623">17%</span></div>
-            <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#f5a623;width:17%;animation:none;"></div></div>
-          </div>
-          <div class="hbar-item">
-            <div class="hbar-header"><span class="hbar-name">Book doctor appointment</span><span class="hbar-pct" style="color:#f56c6c">11%</span></div>
-            <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#f56c6c;width:11%;animation:none;"></div></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ROW 4: Concerns & Preferences -->
-  <div>
-    <div class="section-title">User Concerns & Preferences</div>
-    <div class="row-2-1">
-
-      <div class="row-2" style="gap:16px;">
-        <!-- Worries -->
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:#f56c6c"></span> Biggest Worry About Health App</div>
-          <div class="bar-chart">
-            <div class="bar-row"><div class="bar-label" style="min-width:120px;">Wrong advice</div><div class="bar-track"><div class="bar-fill" style="--bar-w:100%; --bar-color:#f56c6c;"></div></div><div class="bar-val">161</div></div>
-            <div class="bar-row"><div class="bar-label" style="min-width:120px;">Privacy / data theft</div><div class="bar-track"><div class="bar-fill" style="--bar-w:89.3%; --bar-color:#f5a623;"></div></div><div class="bar-val">144</div></div>
-            <div class="bar-row"><div class="bar-label" style="min-width:120px;">Too hard to use</div><div class="bar-track"><div class="bar-fill" style="--bar-w:13.3%; --bar-color:#6c8ef5;"></div></div><div class="bar-val">23</div></div>
-          </div>
-          <div class="insight-row" style="margin-top:14px;">
-            <div class="insight-card" style="--ins-color:#f56c6c"><strong>Accuracy + Privacy</strong> are the two biggest trust barriers — not usability.</div>
-          </div>
-        </div>
-
-        <!-- App Interaction Preference -->
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:#9c6cf5"></span> How They Prefer to Interact</div>
-          <div class="donut-wrap">
-            <svg width="120" height="120" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="18"/>
-              <circle cx="60" cy="60" r="44" fill="none" stroke="#6c8ef5" stroke-width="18"
-                stroke-dasharray="184.8 276.5" stroke-dashoffset="69.1"
-                transform="rotate(-90 60 60)"/>
-              <circle cx="60" cy="60" r="44" fill="none" stroke="#9c6cf5" stroke-width="18"
-                stroke-dasharray="104.7 276.5" stroke-dashoffset="-115.7"
-                transform="rotate(-90 60 60)"/>
-              <text x="60" y="55" text-anchor="middle" font-family="Syne" font-size="16" font-weight="800" fill="#e8eaf0">64%</text>
-              <text x="60" y="69" text-anchor="middle" font-family="DM Sans" font-size="8" fill="#7a8099">typing</text>
-            </svg>
-            <div class="donut-legend">
-              <div class="legend-item"><div class="legend-dot" style="background:#6c8ef5"></div>Typing / Text<span class="legend-pct" style="color:#6c8ef5">64%</span></div>
-              <div class="legend-item"><div class="legend-dot" style="background:#9c6cf5"></div>Voice / Speaking<span class="legend-pct" style="color:#9c6cf5">36%</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Emergency + Trust stats -->
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:#f5a623"></span> Emergency Response</div>
-          <div class="hbar-list">
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name" style="font-size:11px;">Tell family</span><span class="hbar-pct" style="color:#00c6a7;font-size:11px;">60%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#00c6a7;width:60%;animation:none;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name" style="font-size:11px;">Go to hospital</span><span class="hbar-pct" style="color:#6c8ef5;font-size:11px;">16%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#6c8ef5;width:16%;animation:none;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name" style="font-size:11px;">Call doctor</span><span class="hbar-pct" style="color:#f5a623;font-size:11px;">16%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#f5a623;width:16%;animation:none;"></div></div>
-            </div>
-            <div class="hbar-item">
-              <div class="hbar-header"><span class="hbar-name" style="font-size:11px;">Check phone</span><span class="hbar-pct" style="color:#f56c6c;font-size:11px;">7%</span></div>
-              <div class="hbar-track"><div class="hbar-fill" style="--hbar-color:#f56c6c;width:7%;animation:none;"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title"><span class="dot" style="background:#00c6a7"></span> Key Trust Signals</div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div class="insight-card" style="--ins-color:#00c6a7;">
-              <strong>94%</strong> know WhatsApp — ideal delivery channel.
-            </div>
-            <div class="insight-card" style="--ins-color:#6c8ef5;">
-              <strong>71%</strong> would trust app more with doctor's endorsement.
-            </div>
-            <div class="insight-card" style="--ins-color:#f5a623;">
-              <strong>97%</strong> can read &amp; write — text-first is viable.
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<div class="kpi">
+<div>Trust Doctor</div>
+<div class="kpi-value">71%</div>
+</div>
 
 </div>
+</div>
+
+<!-- HEALTH SECTION -->
+
+<div>
+<div class="section-title">Health Context</div>
+
+<div class="row-2">
+
+<!-- UPDATED HEALTH PROBLEMS -->
+
+<div class="panel">
+<div class="panel-title">Health Conditions (All Data)</div>
+
+<div id="healthContainer"></div>
+
+</div>
+
+<!-- STATIC STATS -->
+
+<div class="panel">
+<div class="panel-title">Problem Type</div>
+
+<p>85% Short-term</p>
+<p>15% Chronic</p>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+/* === YOUR DATA (FULL, NO LIMIT) === */
+const healthData = [
+  {name:"PCOD", value:22, color:"#9c6cf5"},
+  {name:"Diabetes", value:15, color:"#f56c6c"},
+  {name:"Thyroid", value:7, color:"#00c6a7"}
+];
+
+/* === RENDER FUNCTION === */
+const container = document.getElementById("healthContainer");
+
+const max = Math.max(...healthData.map(d=>d.value));
+
+healthData.forEach(item=>{
+  const percent = (item.value / max) * 100;
+
+  const row = document.createElement("div");
+  row.className = "bar-row";
+
+  row.innerHTML = `
+    <div class="bar-label">${item.name}</div>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${percent}%; background:${item.color}"></div>
+    </div>
+    <div class="bar-val">${item.value}</div>
+  `;
+
+  container.appendChild(row);
+});
+
+/* === IMPORTANT === */
+/* No slice(0,10) → shows ALL data */
+
+</script>
 
 </body>
 </html>
